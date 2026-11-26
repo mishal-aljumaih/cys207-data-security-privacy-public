@@ -39,7 +39,7 @@ def test_zscore_warmup_and_severity_cap():
     ml.baseline_sample_count.clear()
     tad.host_profiles.clear()
 
-    host = "192.168.100.188"
+    host = "192.168.1.188"
     now = time.time()
 
     # 1. Warmup < 25 packets must NOT trigger Z-score anomaly
