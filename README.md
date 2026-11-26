@@ -149,7 +149,7 @@ Or double-click **`run_home_nids_qt.bat`** (right-click → *Run as administrato
 # Desktop UI
 python main.py                 # Launch PySide6 (Qt 6) UI (default)
 python main.py --ui qt         # Explicitly launch PySide6 (Qt 6) UI
-python main.py --ui tk         # Launch legacy Tkinter UI
+
 
 # Headless CLI Packet Capture
 python main.py --cli           # Run headless packet capture in terminal
@@ -248,18 +248,4 @@ python main.py --test
 - Statistical detectors need a warm-up period to build baselines and may produce false positives early on.
 - Windows is the primary supported platform.
 
----
 
-## 🗺️ Roadmap
-
-- [ ] Linux / macOS support
-- [ ] Docker-based headless mode
-- [ ] Automatic threat-feed updates
-- [ ] Alert rules editor in the UI
-- [ ] CI with automated tests
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
