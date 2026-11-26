@@ -5,15 +5,14 @@
 **A Python network intrusion detection system for home networks**
 Rule-based detection · Behavioral analytics · Passive DPI · LAN discovery · Qt 6 dashboard
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B%20(3.14%20tested)-3776AB?logo=python&logoColor=white)
 ![UI](https://img.shields.io/badge/UI-PySide6%20(Qt%206)-41CD52?logo=qt&logoColor=white)
 ![Capture](https://img.shields.io/badge/Capture-Scapy%202.7-orange)
 ![Storage](https://img.shields.io/badge/Storage-SQLite%20WAL-003B57?logo=sqlite&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
-![License](https://img.shields.io/badge/License-TODO-lightgrey)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-<!-- Replace with a real screenshot: -->
-<!-- ![Dashboard](docs/screenshots/dashboard.png) -->
+![Home-NIDS Monitor Dashboard](docs/screenshots/qt_stage_c_monitor.png)
 
 </div>
 
@@ -23,6 +22,7 @@ Rule-based detection · Behavioral analytics · Passive DPI · LAN discovery · 
 
 - [Overview](#-overview)
 - [Features](#-features)
+- [Screenshots](#-screenshots)
 - [Architecture](#-architecture)
 - [Quick Start](#-quick-start)
 - [Usage](#-usage)
@@ -76,6 +76,18 @@ It combines four layers of detection, so a miss in one can be caught by another:
 
 ---
 
+## 🖼️ Screenshots
+
+| Monitor | Investigate |
+|---|---|
+| ![Monitor Workspace](docs/screenshots/qt_stage_c_monitor.png) | ![Investigate Workspace](docs/screenshots/qt_stage_c_investigate.png) |
+
+| Network & Devices | System & Router |
+|---|---|
+| ![Network Workspace](docs/screenshots/qt_stage_c_network.png) | ![System Workspace](docs/screenshots/qt_stage_c_system.png) |
+
+---
+
 ## 🏗️ Architecture
 
 ```mermaid
@@ -101,18 +113,18 @@ flowchart LR
 
 ### Requirements
 
-- **Python 3.10+** *(adjust to the version you actually test on)*
+- **Python 3.10+** (verified and tested on **Python 3.14.4**)
 - **Windows:** install [Npcap](https://npcap.com/) (WinPcap API-compatible mode) before running. See [`requirements.md`](requirements.md).
-- **Administrator privileges** are required for live packet capture.
+- **Administrator privileges** are required for live packet capture (Simulation Mode works without Admin).
 
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/Home-NIDS-v3.2.git
-cd Home-NIDS-v3.2
+git clone https://github.com/mishal-aljumaih/cys207-data-security-privacy-public.git
+cd cys207-data-security-privacy-public
 
-python -m venv .venv
-.venv\Scripts\activate
+python -m venv venv
+venv\Scripts\activate
 
 pip install scapy==2.7.0 PySide6-Essentials==6.12.0 winotify==1.1.0
 ```
@@ -125,26 +137,37 @@ python main.py
 
 Or double-click **`run_home_nids_qt.bat`** (right-click → *Run as administrator*).
 
-> The legacy Tkinter UI is still available through `run_home_nids_tk.bat` as a rollback option.
+> The legacy Tkinter UI is still available via `python main.py --ui tk` or `run_home_nids_tk.bat` as a rollback option.
 
 ---
 
 ## 🧭 Usage
 
-`main.py` is a unified entry point for the GUI, CLI, and test modes.
+`main.py` is a unified entry point for the GUI, CLI, reporting, database maintenance, and test modes:
 
 ```bash
-# GUI (default)
-python main.py
+# Desktop UI
+python main.py                 # Launch PySide6 (Qt 6) UI (default)
+python main.py --ui qt         # Explicitly launch PySide6 (Qt 6) UI
+python main.py --ui tk         # Launch legacy Tkinter UI
 
-# TODO: replace with the real flags supported by main.py
-# python main.py --cli
-# python main.py --test
+# Headless CLI Packet Capture
+python main.py --cli           # Run headless packet capture in terminal
+python main.py --cli --quiet   # Run headless capture without per-packet console logs
+
+# Reporting & Verification
+python main.py --export        # Export HTML, JSON, and CSV assessment reports
+python main.py --test          # Run all 12 verification test suites
+
+# Database Utilities
+python main.py --migrate-db    # Migrate historical JSON files into SQLite
+python main.py --verify-db     # Verify SQLite schema, integrity, and record counts
+python main.py --rollback-db   # Rollback SQLite to pre-migration JSON backup
 ```
 
 **First-run checklist**
 
-1. Launch the app as administrator.
+1. Launch the app as administrator (or use Simulation Mode to test safely without live traffic).
 2. Select your active network interface.
 3. Click **Scan LAN Now** to build your device list.
 4. Start capture and watch the Security Score and alerts.
@@ -175,12 +198,15 @@ Runtime output is created automatically on first run:
 ## 📁 Project Structure
 
 ```text
-Home-NIDS-v3.2/
+cys207-data-security-privacy-public/
 ├── main.py                      # Unified CLI / GUI / Test entry point
 ├── requirements.md              # Packages & Windows Npcap setup
 ├── UI_USER_GUIDE_v3.2.md        # Qt 6 UI walkthrough
 ├── run_home_nids_qt.bat         # Launcher: PySide6 (Qt 6) UI
 ├── run_home_nids_tk.bat         # Launcher: legacy Tkinter UI
+├── LICENSE                      # MIT License
+├── docs/
+│   └── screenshots/             # Sanitized Qt 6 UI screenshots
 ├── config/
 │   ├── app_config.json
 │   ├── devices.json
@@ -191,15 +217,17 @@ Home-NIDS-v3.2/
 │   ├── models/                  # SQLite DB, JSON storage, registry, exporter
 │   ├── ui_qt/                   # PySide6 (Qt 6) UI & workspaces
 │   └── ui/                      # Legacy Tkinter UI
-└── tests/                       # Backend & Qt 6 verification suites
+└── tests/                       # 12 Backend & Qt 6 verification suites
 ```
 
 ---
 
 ## 🧪 Testing
 
+Run all 12 verification suites (backend detection, ML false-positive benchmark, SQLite integrity, and PySide6 UI stages):
+
 ```bash
-python -m pytest tests/        # TODO: confirm the runner you use
+python main.py --test
 ```
 
 ---
@@ -234,4 +262,4 @@ python -m pytest tests/        # TODO: confirm the runner you use
 
 ## 📄 License
 
-TODO: add a `LICENSE` file (MIT, Apache-2.0, GPL-3.0, etc.) and update the badge above.
+This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
