@@ -59,13 +59,6 @@ Home-NIDS-v3.2/
    ```
    *(Or double-click `run_home_nids_qt.bat` on Windows.)*
 
-3. **Other Run Modes:**
-   ```bash
-   python main.py --ui tk     # Launch legacy Tkinter UI
-   python main.py --cli       # Run headless packet capture in terminal
-   python main.py --export    # Export HTML, JSON, and CSV reports
-   python main.py --test      # Run all verification test suites
-   ```
 
 ---
 
