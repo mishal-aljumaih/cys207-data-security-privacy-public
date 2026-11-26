@@ -1,0 +1,12 @@
+// "mac address": {**:**:**:**:**:**} 
+// name: device name, 
+// type: device type, i
+// p: device ip address
+
+{
+    "AA:BB:CC:DD:EE:FF": {
+        "name": "Laptop",
+        "type": "Computer",
+        "ip": "192.168.1.10"
+    }
+}

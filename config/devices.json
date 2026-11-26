@@ -1,0 +1,20 @@
+{
+    "02:00:00:00:00:01": {
+        "name": "Gateway-Router",
+        "ip": "192.168.1.1",
+        "type": "Router / Gateway",
+        "enabled": true
+    },
+    "02:00:00:00:00:10": {
+        "name": "Lab-Workstation",
+        "ip": "192.168.1.10",
+        "type": "Laptop",
+        "enabled": true
+    },
+    "00:00:00:00:00:00": {
+        "name": "Localhost-Test",
+        "type": "Test",
+        "ip": "127.0.0.1",
+        "enabled": true
+    }
+}

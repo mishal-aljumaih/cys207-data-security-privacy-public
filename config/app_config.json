@@ -1,0 +1,19 @@
+{
+    "toast_notifications_enabled": true,
+    "notify_on_simulated": true,
+    "external_geoip_enabled": true,
+    "external_threat_intel_enabled": false,
+    "abuseipdb_api_key": "",
+    "min_toast_severity": "HIGH",
+    "notification_cooldown_sec": 30,
+    "port_scan_threshold": 10,
+    "traffic_surge_mb": 50,
+    "access_violation_ports": [
+        22,
+        23,
+        80,
+        8080,
+        445,
+        3389
+    ]
+}

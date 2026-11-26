@@ -1,0 +1,119 @@
+{
+    "version": "3.2.0",
+    "updated_at": "2026-11-23T00:00:00",
+    "malicious_ips": {
+        "185.220.101.1": {
+            "source": "Tor Exit / Abuse Feed",
+            "category": "TOR_EXIT_SCANNER",
+            "severity": "HIGH",
+            "confidence": 0.9,
+            "description": "Known Tor Exit & automated reconnaissance node"
+        },
+        "45.155.205.233": {
+            "source": "Feodo Tracker / Abuse.ch",
+            "category": "BOTNET_C2",
+            "severity": "CRITICAL",
+            "confidence": 0.96,
+            "description": "Emotet / QakBot command-and-control server"
+        },
+        "193.142.146.35": {
+            "source": "Abuse.ch URLhaus",
+            "category": "MALWARE_DISTRIBUTION",
+            "severity": "CRITICAL",
+            "confidence": 0.95,
+            "description": "Known malware payload dropper host"
+        },
+        "89.248.165.1": {
+            "source": "Internet Scanner Intelligence",
+            "category": "MASS_SCANNER",
+            "severity": "HIGH",
+            "confidence": 0.88,
+            "description": "Known bullet-proof mass port scanner"
+        }
+    },
+    "malicious_cidrs": [
+        {
+            "cidr": "192.0.2.128/25",
+            "source": "Spamhaus DROP / Threat Test Net",
+            "category": "HIJACKED_NETBLOCK",
+            "severity": "HIGH",
+            "confidence": 0.92,
+            "description": "Spamhaus DROP hijacked/malicious route block"
+        },
+        {
+            "cidr": "198.51.100.200/29",
+            "source": "Feodo Tracker C2 Subnet",
+            "category": "BOTNET_C2_SUBNET",
+            "severity": "CRITICAL",
+            "confidence": 0.94,
+            "description": "Active botnet C2 infrastructure subnet"
+        }
+    ],
+    "malicious_domains": {
+        "c2-exfil-payload.xyz": {
+            "source": "Home-NIDS Threat Intel Feed",
+            "category": "C2_EXFIL_DOMAIN",
+            "severity": "CRITICAL",
+            "confidence": 0.95,
+            "description": "Known command-and-control data exfiltration domain"
+        },
+        "exfil-c2-malware.xyz": {
+            "source": "Abuse.ch URLhaus",
+            "category": "MALWARE_C2_DOMAIN",
+            "severity": "CRITICAL",
+            "confidence": 0.95,
+            "description": "Known malware command-and-control domain"
+        },
+        "crypto-drainer-auth.top": {
+            "source": "Phishing & Malware Intelligence",
+            "category": "PHISHING_C2",
+            "severity": "HIGH",
+            "confidence": 0.9,
+            "description": "Credential harvesting & phishing infrastructure"
+        }
+    },
+    "malicious_ja3": {
+        "e7d705a3286e19ea42f587b344ee6865": {
+            "source": "Abuse.ch SSLBL / JA3 Feed",
+            "category": "TOR_CLIENT_JA3",
+            "severity": "HIGH",
+            "confidence": 0.9,
+            "description": "Known Tor client TLS ClientHello JA3 fingerprint"
+        },
+        "6734f37431670b3ab4292b8f60f29984": {
+            "source": "Abuse.ch SSLBL / JA3 Feed",
+            "category": "TRICKBOT_MALWARE_JA3",
+            "severity": "CRITICAL",
+            "confidence": 0.95,
+            "description": "TrickBot banking trojan / loader TLS ClientHello JA3 fingerprint"
+        },
+        "51c64c77e60f3980eea90869b68c58a8": {
+            "source": "Abuse.ch SSLBL / JA3 Feed",
+            "category": "DRIDEX_C2_JA3",
+            "severity": "CRITICAL",
+            "confidence": 0.94,
+            "description": "Dridex / malware C2 beacon TLS ClientHello JA3 fingerprint"
+        },
+        "a0e9f5d64349fb13191bc781f81f42e1": {
+            "source": "Salesforce JA3 / Red-Team Signatures",
+            "category": "METASPLOIT_C2_JA3",
+            "severity": "CRITICAL",
+            "confidence": 0.93,
+            "description": "Metasploit Meterpreter reverse_https TLS ClientHello JA3 fingerprint"
+        },
+        "72a589da586844d7f0818ce684948eea": {
+            "source": "Abuse.ch SSLBL / JA3 Feed",
+            "category": "COBALT_STRIKE_JA3",
+            "severity": "CRITICAL",
+            "confidence": 0.95,
+            "description": "Cobalt Strike Beacon HTTPS C2 TLS ClientHello JA3 fingerprint"
+        },
+        "b32309a26951912be7dba376398abc3b": {
+            "source": "Abuse.ch SSLBL / JA3 Feed",
+            "category": "EMOTET_C2_JA3",
+            "severity": "CRITICAL",
+            "confidence": 0.94,
+            "description": "Emotet C2 communication TLS ClientHello JA3 fingerprint"
+        }
+    }
+}

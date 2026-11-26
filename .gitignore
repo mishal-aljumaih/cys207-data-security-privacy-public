@@ -1,4 +1,4 @@
-*.pdf
+﻿*.pdf
 *.docx
 .DS_Store
 .vscode/
@@ -9,3 +9,24 @@ sources/**/*.pdf
 sources/**/*.ppt*
 sources/**/*.doc*
 
+
+# Virtual environments
+venv/
+.venv/
+env/
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+# Runtime data, SQLite databases, logs, and generated reports
+data/
+logs/
+reports/
+# Local router / secrets config (keep example templates)
+config/router_config.json
+.env
+*.key
+*.pem
+# IDE / OS files
+.idea/
+Thumbs.db
